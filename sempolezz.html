@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sempol Ayam Enak dan Lezat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --red: #c0200f;
+        --red-dark: #8b1209;
+        --red-light: #e03020;
+        --yellow: #f7c948;
+        --yellow-dark: #e6a800;
+        --cream: #fff8ee;
+        --brown: #6b3a1f;
+        --white: #ffffff;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Nunito", sans-serif;
+        background: var(--cream);
+        color: var(--brown);
+        overflow-x: hidden;
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        background: linear-gradient(
+          160deg,
+          var(--red-dark) 0%,
+          var(--red) 50%,
+          var(--red-light) 100%
+        );
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        padding: 40px 20px 60px;
+      }
+
+      /* decorative circles */
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+        top: -200px;
+        left: -200px;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        bottom: -150px;
+        right: -100px;
+      }
+
+      .logo-wrap {
+        background: var(--yellow);
+        border-radius: 50%;
+        width: 90px;
+        height: 90px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        margin-bottom: 18px;
+        animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      }
+      .logo-wrap img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .logo-emoji {
+        font-size: 2.5rem;
+      }
+
+      .hero-title {
+        font-family: "Bangers", cursive;
+        font-size: clamp(3rem, 14vw, 6.5rem);
+        letter-spacing: 3px;
+        color: var(--white);
+        text-align: center;
+        line-height: 1;
+        text-shadow:
+          4px 4px 0 var(--red-dark),
+          6px 6px 12px rgba(0, 0, 0, 0.4);
+        animation: slideDown 0.7s ease both 0.1s;
+      }
+
+      .hero-sub {
+        font-family: "Bangers", cursive;
+        font-size: clamp(1.4rem, 6vw, 2.8rem);
+        color: var(--yellow);
+        text-align: center;
+        letter-spacing: 2px;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+        margin-top: 6px;
+        animation: slideDown 0.7s ease both 0.2s;
+      }
+
+      .hero-badge {
+        margin-top: 22px;
+        background: var(--yellow);
+        color: var(--brown);
+        font-weight: 900;
+        font-size: 1rem;
+        padding: 8px 28px;
+        border-radius: 50px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        animation: slideDown 0.7s ease both 0.3s;
+        letter-spacing: 1px;
+      }
+
+      .hero-img-row {
+        display: flex;
+        gap: 18px;
+        margin-top: 36px;
+        animation: slideUp 0.8s ease both 0.4s;
+        justify-content: center;
+      }
+
+      .cup-card {
+        background: linear-gradient(145deg, var(--yellow), var(--yellow-dark));
+        border-radius: 18px;
+        padding: 16px 18px 12px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        width: 140px;
+        position: relative;
+        transition: transform 0.3s ease;
+      }
+      .cup-card:hover {
+        transform: translateY(-8px) rotate(-2deg);
+      }
+      .cup-card .skewer {
+        font-size: 2.2rem;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .cup-card .label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: var(--brown);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .cup-card .sauce-name {
+        font-family: "Bangers", cursive;
+        font-size: 1.05rem;
+        color: var(--red-dark);
+        letter-spacing: 1px;
+      }
+
+      .scroll-hint {
+        position: absolute;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        animation: bounce 1.6s infinite;
+      }
+      .scroll-hint span {
+        font-size: 1.2rem;
+      }
+
+      /* ===== MENU SECTION ===== */
+      .section {
+        padding: 70px 20px;
+      }
+      .section-title {
+        font-family: "Bangers", cursive;
+        font-size: clamp(2rem, 8vw, 3.5rem);
+        letter-spacing: 2px;
+        text-align: center;
+        color: var(--red);
+        text-shadow: 2px 2px 0 var(--yellow-dark);
+        margin-bottom: 40px;
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .menu-card {
+        background: var(--white);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        border: 3px solid transparent;
+      }
+      .menu-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--yellow);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+      }
+      .menu-card-top {
+        background: linear-gradient(135deg, var(--red), var(--red-dark));
+        padding: 30px 20px;
+        text-align: center;
+        font-size: 3.5rem;
+      }
+      .menu-card-body {
+        padding: 18px 20px 22px;
+      }
+      .menu-card-body h3 {
+        font-family: "Bangers", cursive;
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+        color: var(--red-dark);
+        margin-bottom: 6px;
+      }
+      .menu-card-body p {
+        font-size: 0.9rem;
+        color: #888;
+        line-height: 1.5;
+      }
+      .menu-tag {
+        display: inline-block;
+        background: var(--yellow);
+        color: var(--brown);
+        font-weight: 800;
+        font-size: 0.75rem;
+        padding: 3px 12px;
+        border-radius: 50px;
+        margin-top: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* ===== WHY US ===== */
+      .why-section {
+        background: linear-gradient(160deg, var(--red-dark), var(--red));
+        padding: 70px 20px;
+        text-align: center;
+      }
+      .why-section .section-title {
+        color: var(--yellow);
+        text-shadow: none;
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 24px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .why-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        padding: 28px 18px;
+        color: var(--white);
+      }
+      .why-card .icon {
+        font-size: 2.8rem;
+        margin-bottom: 10px;
+      }
+      .why-card h4 {
+        font-weight: 900;
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+      }
+      .why-card p {
+        font-size: 0.85rem;
+        opacity: 0.85;
+        line-height: 1.4;
+      }
+
+      /* ===== MAP ===== */
+      .map-section {
+        padding: 70px 20px;
+        background: var(--cream);
+      }
+      .map-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 36px rgba(0, 0, 0, 0.15);
+        border: 4px solid var(--yellow);
+      }
+      .map-wrap iframe {
+        width: 100%;
+        height: 380px;
+        border: none;
+        display: block;
+      }
+
+      /* ===== CONTACT ===== */
+      .contact-section {
+        background: var(--white);
+        padding: 70px 20px;
+      }
+      .contact-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+      .contact-btn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 32px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 1rem;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        min-width: 220px;
+        justify-content: center;
+      }
+      .contact-btn:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      }
+      .btn-wa {
+        background: #25d366;
+        color: #fff;
+      }
+      .btn-gmail {
+        background: #ea4335;
+        color: #fff;
+      }
+      .btn-phone {
+        background: var(--yellow);
+        color: var(--brown);
+      }
+      .btn-icon {
+        font-size: 1.6rem;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: var(--red-dark);
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        padding: 28px 20px;
+        font-size: 0.88rem;
+      }
+      footer strong {
+        color: var(--yellow);
+      }
+
+      /* ===== ANIMATIONS ===== */
+      @keyframes popIn {
+        from {
+          transform: scale(0.4);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes slideDown {
+        from {
+          transform: translateY(-30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(40px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(8px);
+        }
+      }
+
+      /* ===== FLOATING WA BUTTON ===== */
+      .float-wa {
+        position: fixed;
+        bottom: 28px;
+        right: 24px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 50px;
+        padding: 14px 22px;
+        font-weight: 800;
+        text-decoration: none;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 6px 24px rgba(37, 211, 102, 0.5);
+        z-index: 9999;
+        transition: transform 0.2s ease;
+      }
+      .float-wa:hover {
+        transform: scale(1.06);
+      }
+      .float-wa .wa-icon {
+        font-size: 1.5rem;
+      }
+
+      @media (max-width: 480px) {
+        .hero-img-row {
+          flex-direction: column;
+          align-items: center;
+        }
+        .cup-card {
+          width: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- FLOATING WA -->
+    <a
+      class="float-wa"
+      href="https://wa.me/6281362046827?text=Halo,%20saya%20mau%20pesan%20Sempol%20Ayam%20Enak%20dan%20Lezat!"
+      target="_blank"
+    >
+      <span class="wa-icon">💬</span> Pesan Sekarang!
+    </a>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <div class="logo-wrap">
+        <span class="logo-emoji">🍢</span>
+      </div>
+
+      <h1 class="hero-title">Sempol Ayam</h1>
+      <div class="hero-sub">Enak dan Lezat!</div>
+      <div class="hero-badge">
+        🔥 Saus Pilihan Tersedia — Lada Hitam · Pedas · Original
+      </div>
+
+      <div class="hero-img-row">
+        <div class="cup-card">
+          <span class="skewer">🍢🍢🍢</span>
+          <div class="sauce-name">Lada Hitam</div>
+          <div class="label">Saus Andalan</div>
+        </div>
+        <div
+          class="cup-card"
+          style="
+            background: linear-gradient(145deg, #ff6b6b, #c0200f);
+            color: #fff;
+          "
+        >
+          <span class="skewer">🍢🍢🍢</span>
+          <div class="sauce-name" style="color: #fff">Super Pedas</div>
+          <div class="label" style="color: rgba(255, 255, 255, 0.8)">
+            Saus Favorit
+          </div>
+        </div>
+        <div
+          class="cup-card"
+          style="background: linear-gradient(145deg, #fff8ee, #e8d5a3)"
+        >
+          <span class="skewer">🍢🍢🍢</span>
+          <div class="sauce-name">Original</div>
+          <div class="label">Saus Klasik</div>
+        </div>
+      </div>
+
+      <div class="scroll-hint">
+        <span>↓</span>
+        Lihat Menu
+      </div>
+    </section>
+
+    <!-- ===== MENU ===== -->
+    <section class="section" id="menu">
+      <h2 class="section-title">🍢 Menu Pilihan Kami</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-top">🍢</div>
+          <div class="menu-card-body">
+            <h3>Sempol Saus Lada Hitam</h3>
+            <p>
+              Sempol ayam gurih dengan saus lada hitam khas — pedas aromatik
+              yang bikin nagih!
+            </p>
+            <span class="menu-tag">⭐ Best Seller</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">🌶️</div>
+          <div class="menu-card-body">
+            <h3>Sempol Super Pedas</h3>
+            <p>
+              Untuk pecinta pedas sejati! Saus cabai merah menyala, dijamin
+              keringat!
+            </p>
+            <span class="menu-tag">🔥 Hot Pick</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">🥚</div>
+          <div class="menu-card-body">
+            <h3>Sempol Original</h3>
+            <p>
+              Rasa klasik sempol ayam yang gurih, lembut di dalam, crispy di
+              luar.
+            </p>
+            <span class="menu-tag">💛 Klasik</span>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-top">🫙</div>
+          <div class="menu-card-body">
+            <h3>Paket Komplit</h3>
+            <p>
+              Pilih 2 saus sekaligus! Pas buat kumpul bareng teman dan keluarga.
+            </p>
+            <span class="menu-tag">👨‍👩‍👧 Hemat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-section">
+      <h2 class="section-title">Kenapa Pilih Kami?</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="icon">🍗</div>
+          <h4>100% Ayam Asli</h4>
+          <p>Bahan segar pilihan tanpa campuran, dijamin halal dan higienis.</p>
+        </div>
+        <div class="why-card">
+          <div class="icon">🤌</div>
+          <h4>Resep Rahasia</h4>
+          <p>
+            Bumbu spesial turun-temurun, rasa yang tidak akan kamu temukan di
+            tempat lain.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="icon">⚡</div>
+          <h4>Cepat & Segar</h4>
+          <p>
+            Dimasak fresh setiap saat, langsung disajikan panas-panas ke
+            tanganmu.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="icon">💰</div>
+          <h4>Harga Terjangkau</h4>
+          <p>Enak, lezat, dan ramah di kantong. Untuk semua kalangan!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MAP ===== -->
+    <section class="map-section" id="lokasi">
+      <h2 class="section-title">📍 Temukan Kami</h2>
+      <p
+        style="
+          text-align: center;
+          margin-bottom: 24px;
+          font-size: 1rem;
+          color: #888;
+          font-weight: 700;
+        "
+      >
+        Aceh, Indonesia — Siap melayani kamu!
+      </p>
+      <div class="map-wrap">
+        <!-- OpenStreetMap embed centered on Aceh -->
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=95.0%2C4.0%2C97.5%2C5.8&layer=mapnik&marker=5.5500%2C95.3238"
+          allowfullscreen
+          loading="lazy"
+          title="Lokasi Sempol Ayam Enak dan Lezat"
+        >
+        </iframe>
+      </div>
+      <p
+        style="
+          text-align: center;
+          margin-top: 14px;
+          font-size: 0.9rem;
+          color: #aaa;
+        "
+      >
+        Hubungi kami untuk alamat lengkap dan arah lokasi.
+      </p>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact-section" id="kontak">
+      <h2 class="section-title">📞 Hubungi Kami</h2>
+      <div class="contact-cards">
+        <a
+          class="contact-btn btn-wa"
+          href="https://wa.me/6281362046827?text=Halo,%20saya%20mau%20pesan%20Sempol%20Ayam%20Enak%20dan%20Lezat!"
+          target="_blank"
+        >
+          <span class="btn-icon">💬</span>
+          WhatsApp Kami
+        </a>
+        <a class="contact-btn btn-phone" href="tel:+6281362046827">
+          <span class="btn-icon">📞</span>
+          081362046827
+        </a>
+        <a
+          class="contact-btn btn-gmail"
+          href="mailto:sempolayamenak@gmail.com?subject=Pesan%20Sempol%20Ayam%20Enak%20dan%20Lezat"
+          target="_blank"
+        >
+          <span class="btn-icon">✉️</span>
+          Email / Gmail
+        </a>
+      </div>
+      <p
+        style="
+          text-align: center;
+          margin-top: 30px;
+          font-size: 0.9rem;
+          color: #aaa;
+        "
+      >
+        Jam operasional: Setiap hari 10.00 – 22.00 WIB
+      </p>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+      <p>
+        © 2026 <strong>Sempol Ayam Enak dan Lezat</strong> · Dibuat dengan ❤️ di
+        Aceh, Indonesia
+      </p>
+      <p style="margin-top: 6px">
+        📞 <strong>081362046827</strong> · Halal · Higienis · Lezat
+      </p>
+    </footer>
+  </body>
+</html>
